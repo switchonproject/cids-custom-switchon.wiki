@@ -21,8 +21,12 @@ Describe them here.
 Which modifications have been made to the pyCSWCode?
 How and why?
 Workarounds? Pull request?
+
 ### pyCSW Configuration
-How to change the database?
+To configurate the pycsw, there is file named "default.cfg" in the .
+In this file one can change the configurations for the pyCSW.
+To change the database and table, which the pyCSW is using, one can find the "database" and the "table" attribute in this file, which has to be changed to reflect the now to use database and table.
+Changes to the configfile can be made while the pyCSW is still running, and one doesn't need to restart the pyCSW for it to load the new configurations.
 
 ### SIP
 ## Server Configuration
