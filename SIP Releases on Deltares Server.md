@@ -45,6 +45,8 @@ Path: ```/home/hewerf/pycswNstuff/pycsw```
 
 Database: ``jdbc:postgresql://127.0.0.1:5432/switchon_v1``
 
+Table/View: ``pycsw_view``
+
 URL: ``http://tl-ap001.xtr.deltares.nl/demo_csw``
 
 Starting: ```/home/hewerf/startcsw```
