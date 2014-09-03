@@ -41,12 +41,12 @@ URL: ```http://tl-ap001.xtr.deltares.nl/switchonDist_v2/client/switchon/cids-cus
 
 pyCSW instance for demonstration and testing purposes
 
-Path: ```...```
+Path: ```/home/hewerf/pycswNstuff/pycsw```
 
 Database: ``jdbc:postgresql://127.0.0.1:5432/switchon_v1``
 
 URL: ``http://tl-ap001.xtr.deltares.nl/demo_csw``
 
-Starting: ```...```
+Starting: ```/home/hewerf/startcsw```
 
 Stopping: ```...```
