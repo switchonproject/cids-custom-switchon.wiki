@@ -36,3 +36,17 @@ Stopping: ```nohup ./consoleHeadless_gen.sh stop```
 Path: ```/data/gitwork/cids-custom-switchon-20140805/src/switchonDist/client/switchon```
 
 URL: ```http://tl-ap001.xtr.deltares.nl/switchonDist_v2/client/switchon/cids-custom-switchon-1.0-SNAPSHOT-starter.jnlp```
+
+# pyCSW Early Prototype
+
+pyCSW instance for demonstration and testing purposes
+
+Path: ```...```
+
+Database: ``jdbc:postgresql://127.0.0.1:5432/switchon_v1``
+
+URL: ``http://tl-ap001.xtr.deltares.nl/demo_csw``
+
+Starting: ```...```
+
+Stopping: ```...```
