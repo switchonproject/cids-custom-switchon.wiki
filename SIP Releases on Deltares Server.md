@@ -7,9 +7,9 @@ Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
 
 Database: ``jdbc:postgresql://localhost:5432/switchon_demo`` 
 
-Starting: ``nohup ./consoleHeadless_gen.sh start``
+Starting: ``service switchon_server_v1 start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
 
-Stopping: ``nohup ./consoleHeadless_gen.sh stop``
+Stopping: ``service switchon_server_v1 stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
 
 
 ## cids Navigator
@@ -27,9 +27,9 @@ Path: ```/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon```
 
 Database: ``jdbc:postgresql://127.0.0.1:5432/switchon_v1``
 
-Starting: ```nohup ./consoleHeadless_gen.sh start```
+Starting: ``service switchon_server_v2 start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
 
-Stopping: ```nohup ./consoleHeadless_gen.sh stop```
+Stopping: ``service switchon_server_v2 stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
 
 ## cids Navigator
 
@@ -49,6 +49,6 @@ Table/View: ``pycsw_view``
 
 URL: ``http://tl-ap001.xtr.deltares.nl/demo_csw``
 
-Starting: ```/home/hewerf/startcsw```
+Starting: ``service switchon_csw_v2 start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
 
-Stopping: ```...```
+Stopping: ``service switchon_csw_v2 stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
