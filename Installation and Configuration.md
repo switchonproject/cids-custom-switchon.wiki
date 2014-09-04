@@ -33,11 +33,9 @@ In PGAdmin, you can achive this behavior by activating Clean before restore at t
 
 If coosen to use PGAdmin, it can get an error with authentification, if it happens, use the commandline instead.
 
+All Views, Functions and Trigger are also transfared to the new database by using this commands.
+
 **TODO:** (Fabian)
-* How the export a database, e.g. from switchon-virtualbox
-* How to import the database, e.g. to tl-pg016.xtr.deltares.nl?
-* with pgdump/pgadmin? What are the correct settings, e.g. tar, simple, ... ?
-* Are any further processing steps required? What about indexes, triggers, views, etc?
 * There is a batch export script in https://github.com/switchonproject/cids-custom-switchon-server/tree/dev/src/model that should be updated
 
 ### Database Common Functions
