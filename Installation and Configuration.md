@@ -29,9 +29,11 @@ Describe them here.
 * Refer to this issue: https://github.com/switchonproject/cids-custom-switchon-server/issues/8
 
 ### pyCSW Configuration
-To configuration the pycsw, there is file named "default.cfg" in the .
-In this file one can change the configurations for the pyCSW.
-To change the database and table, which the pyCSW is using, one can find the "database" and the "table" attribute in this file, which has to be changed to reflect the now to use database and table.
+To configuration the pycsw, there is file named "default.cfg" in the main directory of the CSW.
+``/home/hewerf/pycswNstuff/pycsw`` on Deltares
+``/home/switchon/pycsw/pycsw`` on the VM
+In thisfile one can change the configurations for the pyCSW.
+To change the database and table, which the pyCSW is using, one can find the "database" and the "table" property in this file, which has to be changed to reflect the now to use database and table.
 Changes to the configfile can be made while the pyCSW is still running, and one doesn't need to restart the pyCSW for it to load the new configurations.
 
 ### SIP
