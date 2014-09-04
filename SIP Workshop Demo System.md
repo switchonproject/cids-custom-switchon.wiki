@@ -30,16 +30,16 @@ pyCSW instance for workflow demonstration.
 
 Path: ```/home/switchon/pycsw/pycsw```
 
-Database: ``jdbc:postgresql://127.0.0.1:5432/switchon_v1``
+Database: ``jdbc:postgresql://127.0.0.1:5432/**switchon_workshop**`` //modified for workshop demo!
 
-Table (!): ``pycsw_view``
+View: ``pycsw_view``
 
 URL: ``http://switchon-virtualbox:8000``
 
-Starting: ``/home/switchon/startcsw`` (Starts CSW in the active shell, no further operations possible)
-
-Stopping:
-
+Starting: service switchon_csw_v2 start 
+Stopping: service switchon_csw_v2 stop 
+Restart: switchon_csw_v2 restart
+Check if running: switchon_csw_v2 status
 
 # GeoServer and ncWMS
 
