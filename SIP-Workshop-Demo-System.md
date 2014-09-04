@@ -30,7 +30,7 @@ pyCSW instance for workflow demonstration.
 
 Path: ```/home/switchon/pycsw/pycsw```
 
-Database: ``jdbc:postgresql://127.0.0.1:5432/**switchon_workshop**`` //modified for workshop demo!
+Database: ``jdbc:postgresql://127.0.0.1:5432/switchon_workshop`` //modified for workshop demo!
 
 View: ``pycsw_view``
 
