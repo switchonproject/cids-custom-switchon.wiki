@@ -30,13 +30,13 @@ URL: ```http://tl-ap001.xtr.deltares.nl/switchonDist/client/switchon/cids-custom
 
 pyCSW instance for workflow demonstration.
 
-Path: ```/home/hewerf/pycswNstuff/pycsw```
+Path: ```/home/switchon/pycsw/pycsw```
 
 Database: ``jdbc:postgresql://127.0.0.1:5432/switchon_v1``
 
 Table (!): ``pycsw_view``
 
-URL: ``http://tl-ap001.xtr.deltares.nl/demo_csw``
+URL: ``http://switchon-virtualbox:8000``
 
 Starting: ``service switchon_csw_v2 start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
 
