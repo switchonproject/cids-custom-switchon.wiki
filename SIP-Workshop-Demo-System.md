@@ -38,9 +38,9 @@ Table (!): ``pycsw_view``
 
 URL: ``http://switchon-virtualbox:8000``
 
-Starting: ``service switchon_csw_v2 start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
+Starting: ``/home/switchon/startcsw`` (Starts CSW in the active shell, no further operations possible)
 
-Stopping: ``service switchon_csw_v2 stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
+Stopping: Ctrl+C in the shell, where the CSW is running or closing the shell.
 
 
 # GeoServer and ncWMS
