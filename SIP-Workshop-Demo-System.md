@@ -38,7 +38,7 @@ URL: ``http://switchon-virtualbox:8000``
 
 Starting: ``/home/switchon/startcsw`` (Starts CSW in the active shell, no further operations possible)
 
-Stopping: Ctrl+C in the shell, where the CSW is running or closing the shell.
+Stopping: Ctrl+C in the shell, where the CSW is running.
 
 
 # GeoServer and ncWMS
