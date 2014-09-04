@@ -26,8 +26,6 @@ URL: ```http://tl-ap001.xtr.deltares.nl/switchonDist/client/switchon/cids-custom
 
 # pyCSW Demo System
 
-**TODO (Fabian)**: complete this
-
 pyCSW instance for workflow demonstration.
 
 Path: ```/home/switchon/pycsw/pycsw```
