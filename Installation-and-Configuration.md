@@ -45,9 +45,22 @@ Describe them here.
 
 ## pyCSW
 ### pyCSW Modification
+In default, the pyCSW is unable to work with a view, the reason is, that it needs a primarykey column for the sqlAlchemy components to work. A view has no primarykey column. To get the pyCSW working with a view, it is necessairy to set a primarykey column directly in the code.
+To achieve this, two lines in the code of repository.py has to be changed.
+
+Change value of the line
+``from sqlalchemy import create_engine, asc, desc, func, __version__, select,``
+to
+``from sqlalchemy import create_engine, asc, desc, func, __version__, select, PrimaryKeyConstraint``
+and Line
+``self.dataset = type('dataset', (base,), dict(__tablename__=table,__table_args__={'autoload':True, 'schema': schema}))``
+to
+``self.dataset = type('dataset', (base,),
+ dict(__tablename__=table,__table_args__=(PrimaryKeyConstraint('identifier'), {'autoload': True,
+ 'schema': schema})))``
+to make the pycsw compatible with a view.
+
 **TODO:** (Fabian)
-* Which modifications have been made to the pyCSWCode?
-* How and why?
 * Workarounds? Pull request?
 * Refer to this issue: https://github.com/switchonproject/cids-custom-switchon-server/issues/8
 
