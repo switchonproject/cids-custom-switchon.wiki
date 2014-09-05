@@ -49,6 +49,7 @@ In default, the pyCSW is unable to work with a view, the reason is, that it need
 To achieve this, two lines in the code of repository.py has to be changed.
 
 Change value of the line from 
+
 ``sqlalchemy import create_engine, asc, desc, func, __version__, select,``
 
 to
