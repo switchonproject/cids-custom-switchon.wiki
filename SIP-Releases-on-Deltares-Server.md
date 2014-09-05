@@ -39,13 +39,14 @@ URL: ```http://tl-ap001.xtr.deltares.nl/switchonDist_v2/client/switchon/cids-cus
 
 # pyCSW Early Prototype
 
-pyCSW instance for demonstration and testing purposes
+pyCSW instance for demonstration and testing purposes.
+**WARNING:** Due to severe performance problems, the pyCSW instance is currently connected to a static data table. Update triggers have to be provided!
 
 Path: ```/home/hewerf/pycswNstuff/pycsw```
 
-Database: ``jdbc:postgresql://127.0.0.1:5432/switchon_v1``
+Database: ``tl-pg016.xtr.deltares.nl:5432/switchon`` // yes, the new PG 9.x switchon DB
 
-Table (!): ``pycsw_view``
+Table (!): ``pycsw.data_table`` // see [#7](https://github.com/switchonproject/cids-custom-switchon-server/issues/7) for an explanation
 
 URL: ``http://tl-ap001.xtr.deltares.nl/demo_csw``
 
