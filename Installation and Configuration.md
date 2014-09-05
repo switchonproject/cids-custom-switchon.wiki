@@ -31,9 +31,9 @@ If you want to import and override an existing database use the following comman
 ``pg_restore --host <database-ip/address> --username "<dataBaseUsername>" --dbname "<databaseName>"  --clean --verbose "<Path-to-dumpFile>"``
 In PGAdmin, you can achive this behavior by activating Clean before restore at the Restore Options #2.
 
-If coosen to use PGAdmin, it can get an error with authentification, if it happens, use the commandline instead.
+If chosen to use PGAdmin, it can get an error with authentification, if it happens, use the commandline instead.
 
-All Views, Functions and Trigger are also transfared to the new database by using this commands.
+All Views, Functions and Trigger are also transferred to the new database by using this commands.
 
 **TODO:** (Fabian)
 * There is a batch export script in https://github.com/switchonproject/cids-custom-switchon-server/tree/dev/src/model that should be updated
@@ -48,16 +48,23 @@ Describe them here.
 In default, the pyCSW is unable to work with a view, the reason is, that it needs a primarykey column for the sqlAlchemy components to work. A view has no primarykey column. To get the pyCSW working with a view, it is necessairy to set a primarykey column directly in the code.
 To achieve this, two lines in the code of repository.py has to be changed.
 
-Change value of the line
-``from sqlalchemy import create_engine, asc, desc, func, __version__, select,``
+Change value of the line from 
+``sqlalchemy import create_engine, asc, desc, func, __version__, select,``
+
 to
+
 ``from sqlalchemy import create_engine, asc, desc, func, __version__, select, PrimaryKeyConstraint``
+
 and Line
+
 ``self.dataset = type('dataset', (base,), dict(__tablename__=table,__table_args__={'autoload':True, 'schema': schema}))``
+
 to
+
 ``self.dataset = type('dataset', (base,),
  dict(__tablename__=table,__table_args__=(PrimaryKeyConstraint('identifier'), {'autoload': True,
  'schema': schema})))``
+
 to make the pycsw compatible with a view.
 
 **TODO:** (Fabian)
