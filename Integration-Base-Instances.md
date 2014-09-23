@@ -2,7 +2,7 @@
 
 | Server | Name                     | PG Version | Contents                                        | Purpose |
 |--------|--------------------------|------------|-------------------------------------------------|---------|
-|nibbler | SWITCH-ON_Enrichment-XI2 | 9.3/2.1    | imported (batch and GDrive), modified and manually added resources | local testing and development|
+|nibbler | SWITCH-ON_Enrichment-XI2 | 9.3/2.1    | imported (batch and GDrive), modified and manually added resources. Master DB! | local testing and development|
 |nibbler | SWITCH-ON_Enrichment-... | 9.3/2.1    | | Fabian's local testing and development databases.|
 |switchon-virtualbox| switchon | 9.3/2.1    | imported, corrected and verified batch-resources, read only! | local import verification |
 |switchon-virtualbox| switchon_showcase | 9.3/2.1    | copy of switchon + modified and added resources| demonstration showcases, including edit and add meta-data |
