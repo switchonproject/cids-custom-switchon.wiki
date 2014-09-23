@@ -15,11 +15,13 @@
 
 ### pyCSW Views that are currently available ###
 
-**TODO** (Fabian):
-Clarify role of views. **Delete views if not needed!**
-
 | Name| Database| Type | pyCSW | Purpose and Contents|
 |--------|--------------------------|------------|-------------------------------------------------|---------|
-|pycsw_viewii| tl-ap001.xtr.deltares.nl:switchon_v1 | View    | ? | ?|
-|pycsw_viewii| tl-ap001.xtr.deltares.nl:switchon_v1 | View    | ? | ?|
+|public.pycsw_viewii| tl-ap001.xtr.deltares.nl:switchon_v1 | View    | no | is not used!|
+|public.pycsw_viewii| tl-ap001.xtr.deltares.nl:switchon_v1 | Table    | no | is not used!|
+|pycsw.pycsw_view| tl-pg016.xtr.deltares.nl:switchon | View | no | is not used since it is too slow!|
+|pycsw.data_table| tl-pg016.xtr.deltares.nl:switchon | Table    | yes | static copy of pycsw_view, used by pyCSW instance!|
+
+
+
 
