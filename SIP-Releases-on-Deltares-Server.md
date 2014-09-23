@@ -7,6 +7,8 @@ Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
 
 Database: ``jdbc:postgresql://localhost:5432/switchon_demo`` 
 
+
+
 Starting: ``service switchon_server_v1 start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
 
 Stopping: ``service switchon_server_v1 stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
@@ -44,7 +46,9 @@ pyCSW instance for demonstration and testing purposes.
 
 Path: ```/home/hewerf/pycswNstuff/pycsw```
 
-Database: ``tl-pg016.xtr.deltares.nl:5432/switchon`` // yes, the new PG 9.x switchon DB
+Config File: ``/home/hewerf/pycswNstuff/pycsw/default.cfg`` 
+
+Database: ``tl-pg016.xtr.deltares.nl:5432/switchon`` // yes, the new PG 9.x switchon DB!
 
 Table (!): ``pycsw.data_table`` // see [#7](https://github.com/switchonproject/cids-custom-switchon-server/issues/7) for an explanation
 
