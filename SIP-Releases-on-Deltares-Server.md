@@ -44,9 +44,9 @@ URL: ```http://tl-ap001.xtr.deltares.nl/switchonDist_v2/client/switchon/cids-cus
 pyCSW instance for demonstration and testing purposes.
 **WARNING:** Due to severe performance problems, the pyCSW instance is currently connected to a static data table. Update triggers have to be provided!
 
-Path: ```/home/hewerf/pycswNstuff/pycsw```
+Path: ```/data/pycswNstuff/pycsw```
 
-Config File: ``/home/hewerf/pycswNstuff/pycsw/default.cfg`` 
+Config File: ``/data/pycswNstuff/pycsw/default.cfg`` 
 
 Database: ``tl-pg016.xtr.deltares.nl:5432/switchon`` // yes, the new PG 9.x switchon DB!
 
