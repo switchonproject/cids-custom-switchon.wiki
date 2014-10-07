@@ -2,7 +2,7 @@
 ### Meta-Data Batch Import
 Make sure, all editors used in the process are set to UTF-8 encoding.
 
-1. Mark the actual table Data on the Google drive spreadsheet (Without column description and other stuff, outside of the table)
+1. Mark the actual table Data on the Google drive spreadsheet colums B - AE, Rows 8 ... n (Without column description and other stuff outside of the table)
 2. Copy it into an text document (i.E. a .txt)
 3. Now you have the table data as tabulator separated values
 4. In Postgres, create a table containing the same columns as the Excel sheet ("import_create_importTable.sql")
