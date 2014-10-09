@@ -9,13 +9,13 @@ Make sure, all editors used in the process are set to UTF-8 encoding.
 5. If using PGAdmin Select to import on this table and using following configurations:
  * File Options:
     * Filename:  the in task 2 created file.
-    * Format:  .csv
+    * **Format:  .csv**
     * encoding: (if left blank. UTF-8 will be used, or choose UTF-8)
     * Columns: all active
  * Misc. Options
     * OID: []
     * Header: []
-    * Seperator: [tab] (Choosable in the dropdown menu)
+    * **Seperator: [tab]** - Choosable in the dropdown menu
     * Quote Options: Nothing
     * NULL options: Nothing
 6. Import into the cids structure with the "import_importtable_to_cids.sql" script.
