@@ -10,3 +10,11 @@ GROUP BY
 HAVING ( COUNT(tag.name) > 1 )
 ORDER BY tag.name;
 ```
+
+### Find duplicate organisations
+```SQL
+SELECT DISTINCT n1.* FROM contact n1
+inner join contact n2 on n2.organisation=n1.organisation
+where n1.id <> n2.id
+ORDER BY n1.organisation
+```
