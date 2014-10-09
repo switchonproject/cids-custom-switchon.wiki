@@ -18,7 +18,7 @@ Make sure, all editors used in the process are set to UTF-8 encoding.
     * **Seperator: [tab]** - Choosable in the dropdown menu
     * Quote Options: Nothing
     * NULL options: Nothing
-6. Import into the cids structure with the "import_importtable_to_cids.sql" script.
+6. Import into the cids structure with the [import_importtable_to_cids.sql](https://raw.githubusercontent.com/switchonproject/cids-custom-switchon-server/dev/src/model/scripts/import_importtable_to_cids.sql) script.
 
 ### Database Export / Import
 
