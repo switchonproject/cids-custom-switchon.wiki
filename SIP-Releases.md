@@ -1,3 +1,30 @@
+# SIP HTML5 Client ALPHA Preview
+The preview version of the new SIP Client.
+
+## cids Servers
+cids Server instances on switchon.cismet.de
+
+### cids-custom-switchon
+Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
+Database: ``jdbc:postgresql://localhost:5432/switchon_demo`` 
+Endpoint: `` ``
+
+### cids-server-rest -legacy
+Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
+Endpoint: ``http://switchon.cismet.de/legacy-rest1/``
+
+Starting: 
+
+Stopping: 
+
+
+## SIP HTML5 Client
+
+Path: ```/var/www/html/sip-webclient/sip-alpha```
+
+URL: ```http://tl-ap001.xtr.deltares.nl/sip-webclient/sip-alpha```
+
+
 # SIP v1 Demonstrator
 SIP Demonstrator V1. Shows some examples of SIP (cids) capabilities. Uses demo data which is not related to SWITCH-ON.
 
