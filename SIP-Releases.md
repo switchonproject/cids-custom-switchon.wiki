@@ -11,16 +11,22 @@ Endpoint: ``http://localhost:9987/callserver/binary``
 
 Building:
 ``cd /home/demo/switchonRestDistribution/gen``
+
 ``./update``
 
 Starting: 
 ``cd /home/demo/switchonRestDistribution/server/switchon``
+
 ``# check that the switchon_server_v1.pid file does not exist or contain a running pid anymore``
+
 ``./consoleHeadless_gen.sh start``
+
 ``# the stdout is redirected to switchon_server_v1.out``
+
 
 Stopping: 
 ``cd /home/demo/switchonRestDistribution/server/switchon``
+
 ``./consoleHeadless_gen.sh stop``
 
 ### cids-server-rest -legacy
@@ -29,17 +35,24 @@ Endpoint: ``http://switchon.cismet.de/legacy-rest1/``
 
 Building:
 ``cd /home/demo/switchonRestDistribution/gen_legacy``
+
 ``./update``
 
 Starting: 
 ``cd /home/demo/switchonRestDistribution/server/switchon_rest``
+
 ``# check that the switchon_rest_server_v1.pid file does not exist or contain a running pid anymore``
+
 ``./consoleHeadless_gen.sh start``
+
 ``# the stdout is redirected to switchon_rest_server_v1.out``
+
 
 Stopping: 
 ``cd /home/demo/switchonRestDistribution/server/switchon_rest``
+
 ``./consoleHeadless_gen.sh stop``
+
 
 ## SIP HTML5 Client
 
