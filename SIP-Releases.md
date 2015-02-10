@@ -2,12 +2,12 @@
 The preview version of the new SIP Client.
 
 ## cids Servers
-cids Server instances on switchon.cismet.de
+cids Server instances on **switchon.cismet.de**
 
 ### cids-custom-switchon
 Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
 Database: ``jdbc:postgresql://localhost:5432/switchon_demo`` 
-Endpoint: `` ``
+Endpoint: ``http://localhost:9987/callserver/binary``
 
 ### cids-server-rest -legacy
 Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
