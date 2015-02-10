@@ -9,9 +9,17 @@ Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
 Database: ``jdbc:postgresql://localhost:5432/switchon_demo`` 
 Endpoint: ``http://localhost:9987/callserver/binary``
 
+Building:
+
+Starting: 
+
+Stopping: 
+
 ### cids-server-rest -legacy
 Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
 Endpoint: ``http://switchon.cismet.de/legacy-rest1/``
+
+Building:
 
 Starting: 
 
