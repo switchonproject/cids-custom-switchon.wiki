@@ -61,7 +61,7 @@ Path: ```/var/www/html/sip-webclient/sip-alpha```
 URL: ```http://tl-ap001.xtr.deltares.nl/sip-webclient/sip-alpha```
 
 
-# SIP v1 Demonstrator
+# SIP v1 Demonstrator (obsolete - to be removed!)
 SIP Demonstrator V1. Shows some examples of SIP (cids) capabilities. Uses demo data which is not related to SWITCH-ON.
 
 ## cids Server
@@ -69,8 +69,6 @@ SIP Demonstrator V1. Shows some examples of SIP (cids) capabilities. Uses demo d
 Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
 
 Database: ``jdbc:postgresql://localhost:5432/switchon_demo`` 
-
-
 
 Starting: ``service switchon_server_v1 start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
 
@@ -88,7 +86,7 @@ Early Prototype of the SIP v2. Implements several of the generic use cases defin
 
 ## cids Server
 
-Path: ```/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon```
+Path: ```/data/gitwork/currentDist/src/switchonDist/server/switchon```
 
 Database: ``jdbc:postgresql://127.0.0.1:5432/switchon_v1``
 
@@ -98,9 +96,9 @@ Stopping: ``service switchon_server_v2 stop`` (needs auth for user ``switchon_se
 
 ## cids Navigator
 
-Path: ```/data/gitwork/cids-custom-switchon-20140805/src/switchonDist/client/switchon```
+Path: ```/data/gitwork/currentDist/src/switchonDist/client/switchon```
 
-URL: ```http://tl-ap001.xtr.deltares.nl/switchonDist_v2/client/switchon/cids-custom-switchon-1.0-SNAPSHOT-starter.jnlp```
+URL: ```http://tl-ap001.xtr.deltares.nl/current/client/switchon/cids-custom-switchon-1.0-SNAPSHOT-starter.jnlp```
 
 # pyCSW Early Prototype
 
