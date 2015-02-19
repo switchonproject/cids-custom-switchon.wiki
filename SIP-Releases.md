@@ -60,39 +60,18 @@ Path: ```/var/www/html/sip-webclient/sip-alpha```
 
 URL: ```http://tl-ap001.xtr.deltares.nl/sip-webclient/sip-alpha```
 
-
-# SIP v1 Demonstrator (obsolete - to be removed!)
-SIP Demonstrator V1. Shows some examples of SIP (cids) capabilities. Uses demo data which is not related to SWITCH-ON.
-
-## cids Server
-
-Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
-
-Database: ``jdbc:postgresql://localhost:5432/switchon_demo`` 
-
-Starting: ``service switchon_server_v1 start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
-
-Stopping: ``service switchon_server_v1 stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
-
-
-## cids Navigator
-
-Path: ```/data/gitwork/cids-custom-switchon/src/switchonDist/client/switchon```
-
-URL: ```http://tl-ap001.xtr.deltares.nl/switchonDist/client/switchon/cids-custom-switchon-1.0-SNAPSHOT-starter.jnlp```
-
-# SIP v2 Early Prototype
-Early Prototype of the SIP v2. Implements several of the generic use cases defined by WP2. Main purpose of this release testing and validating the meta-data batch import. Uses imported meta-data of external resources.
+# SIP Expert GUI & API
+Current SIP Expert GUI Release.
 
 ## cids Server
 
 Path: ```/data/gitwork/currentDist/src/switchonDist/server/switchon```
 
-Database: ``jdbc:postgresql://127.0.0.1:5432/switchon_v1``
+Database: ``jdbc:postgresql://tl-pg016.xtr.deltares.nl:5432/switchon``
 
-Starting: ``service switchon_server_v2 start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
+Starting: ``service switchon_server start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
 
-Stopping: ``service switchon_server_v2 stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
+Stopping: ``service switchon_server stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
 
 ## cids Navigator
 
