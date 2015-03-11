@@ -6,7 +6,7 @@ cids Server instances on **switchon.cismet.de**
 
 ### cids-custom-switchon
 Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
-Database: ``jdbc:postgresql://localhost:5432/switchon_demo`` 
+Database: ``jdbc:postgresql://localhost:5434/switchon`` 
 Endpoint: ``http://localhost:9987/callserver/binary``
 
 Building:
