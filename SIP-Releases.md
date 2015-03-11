@@ -1,20 +1,21 @@
-# SIP HTML5 Client ALPHA Preview
-The preview version of the new SIP Client.
+# SIP HTML5 Client DEVELOPMENT Snapshot
+
+SIP HTML5 Client DEVELOPMENT Snapshot on switchon.cismet.de
 
 ## cids Servers
 cids Server instances on **switchon.cismet.de**
 
 ### cids-custom-switchon
-Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
-Database: ``jdbc:postgresql://localhost:5434/switchon`` 
-Endpoint: ``http://localhost:9987/callserver/binary``
+- Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
+- Database: ``jdbc:postgresql://localhost:5434/switchon`` 
+- Endpoint: ``http://localhost:9987/callserver/binary``
 
-Building:
+**Building:**
 ``cd /home/demo/switchonRestDistribution/gen``
 
 ``./update``
 
-Starting: 
+**Starting:**
 ``cd /home/demo/switchonRestDistribution/server/switchon``
 
 ``# check that the switchon_server_v1.pid file does not exist or contain a running pid anymore``
@@ -23,22 +24,21 @@ Starting:
 
 ``# the stdout is redirected to switchon_server_v1.out``
 
-
-Stopping: 
+**Stopping: **
 ``cd /home/demo/switchonRestDistribution/server/switchon``
 
 ``./consoleHeadless_gen.sh stop``
 
 ### cids-server-rest -legacy
-Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
-Endpoint: ``http://switchon.cismet.de/legacy-rest1/``
+- Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
+- Endpoint: ``http://switchon.cismet.de/legacy-rest1/``
 
-Building:
+**Building:**
 ``cd /home/demo/switchonRestDistribution/gen_legacy``
 
 ``./update``
 
-Starting: 
+**Starting:**
 ``cd /home/demo/switchonRestDistribution/server/switchon_rest``
 
 ``# check that the switchon_rest_server_v1.pid file does not exist or contain a running pid anymore``
@@ -47,27 +47,30 @@ Starting:
 
 ``# the stdout is redirected to switchon_rest_server_v1.out``
 
-
-Stopping: 
+**Stopping:** 
 ``cd /home/demo/switchonRestDistribution/server/switchon_rest``
 
 ``./consoleHeadless_gen.sh stop``
 
+# SIP HTML5 Client ALPHA Preview
+The preview version of the new SIP Client on 
 
-## SIP HTML5 Client
+## cids Servers
+See 
 
-Path: ```/var/www/html/sip-webclient/sip-alpha```
+### SIP HTML5 Client
 
-URL: ```http://tl-ap001.xtr.deltares.nl/sip-webclient/sip-alpha```
+- Path: ```/var/www/html/sip-webclient/sip-alpha```
+- URL: ```http://tl-ap001.xtr.deltares.nl/sip-webclient/sip-alpha```
+
 
 # SIP Expert GUI & API
-Current SIP Expert GUI Release.
+Current SIP Expert GUI Release on www.water-switch-on.eu.
 
 ## cids Server
 
-Path: ```/data/gitwork/currentDist/src/switchonDist/server/switchon```
-
-Database: ``jdbc:postgresql://tl-pg016.xtr.deltares.nl:5432/switchon``
+- Path: ```/data/gitwork/currentDist/src/switchonDist/server/switchon```
+- Database: ``jdbc:postgresql://tl-pg016.xtr.deltares.nl:5432/switchon``
 
 Starting: ``service switchon_server start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
 
@@ -75,20 +78,17 @@ Stopping: ``service switchon_server stop`` (needs auth for user ``switchon_servi
 
 ## cids Navigator
 
-Path: ```/data/gitwork/currentDist/src/switchonDist/client/switchon```
+- Path: ```/data/gitwork/currentDist/src/switchonDist/client/switchon```
+- URL: ```http://tl-ap001.xtr.deltares.nl/current/client/switchon/cids-custom-switchon-1.0-SNAPSHOT-starter.jnlp```
 
-URL: ```http://tl-ap001.xtr.deltares.nl/current/client/switchon/cids-custom-switchon-1.0-SNAPSHOT-starter.jnlp```
+# pyCSW Prototype
 
-# pyCSW Early Prototype
-
-pyCSW instance for demonstration and testing purposes.
+pyCSW instance for demonstration and testing purposes on www.water-switch-on.eu.
 **WARNING:** Due to severe performance problems, the pyCSW instance is currently connected to a static data table. Update triggers have to be provided!
 
-Path: ```/data/pycswNstuff/pycsw```
-
-Config File: ``/data/pycswNstuff/pycsw/default.cfg`` 
-
-Database: ``tl-pg016.xtr.deltares.nl:5432/switchon`` // yes, the new PG 9.x switchon DB!
+- Path: ```/data/pycswNstuff/pycsw```
+- Config File: ``/data/pycswNstuff/pycsw/default.cfg`` 
+- Database: ``tl-pg016.xtr.deltares.nl:5432/switchon`` // yes, the new PG 9.x switchon DB!
 
 Table (!): ``pycsw.data_table`` // see [#7](https://github.com/switchonproject/cids-custom-switchon-server/issues/7) for an explanation
 
