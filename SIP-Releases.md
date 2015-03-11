@@ -11,11 +11,13 @@ cids Server instances on **switchon.cismet.de**
 - Endpoint: ``http://localhost:9987/callserver/binary``
 
 **Building:**
+
 ``cd /home/demo/switchonRestDistribution/gen``
 
 ``./update``
 
 **Starting:**
+
 ``cd /home/demo/switchonRestDistribution/server/switchon``
 
 ``# check that the switchon_server_v1.pid file does not exist or contain a running pid anymore``
@@ -24,7 +26,8 @@ cids Server instances on **switchon.cismet.de**
 
 ``# the stdout is redirected to switchon_server_v1.out``
 
-**Stopping: **
+**Stopping:**
+
 ``cd /home/demo/switchonRestDistribution/server/switchon``
 
 ``./consoleHeadless_gen.sh stop``
@@ -34,11 +37,13 @@ cids Server instances on **switchon.cismet.de**
 - Endpoint: ``http://switchon.cismet.de/legacy-rest1/``
 
 **Building:**
+
 ``cd /home/demo/switchonRestDistribution/gen_legacy``
 
 ``./update``
 
 **Starting:**
+
 ``cd /home/demo/switchonRestDistribution/server/switchon_rest``
 
 ``# check that the switchon_rest_server_v1.pid file does not exist or contain a running pid anymore``
@@ -48,6 +53,7 @@ cids Server instances on **switchon.cismet.de**
 ``# the stdout is redirected to switchon_rest_server_v1.out``
 
 **Stopping:** 
+
 ``cd /home/demo/switchonRestDistribution/server/switchon_rest``
 
 ``./consoleHeadless_gen.sh stop``
@@ -78,9 +84,13 @@ Current SIP Expert GUI Release on www.water-switch-on.eu.
 - Path: ```/data/gitwork/currentDist/src/switchonDist/server/switchon```
 - Database: ``jdbc:postgresql://tl-pg016.xtr.deltares.nl:5432/switchon``
 
-Starting: ``service switchon_server start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
+**Starting:** 
 
-Stopping: ``service switchon_server stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
+``service switchon_server start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
+
+**Stopping:** 
+
+``service switchon_server stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
 
 ## cids Navigator
 
@@ -95,11 +105,13 @@ pyCSW instance for demonstration and testing purposes on www.water-switch-on.eu.
 - Path: ```/data/pycswNstuff/pycsw```
 - Config File: ``/data/pycswNstuff/pycsw/default.cfg`` 
 - Database: ``tl-pg016.xtr.deltares.nl:5432/switchon`` // yes, the new PG 9.x switchon DB!
+- Table (!): ``pycsw.data_table`` // see [#7](https://github.com/switchonproject/cids-custom-switchon-server/issues/7) for an explanation
+- URL: ``http://tl-ap001.xtr.deltares.nl/demo_csw``
 
-Table (!): ``pycsw.data_table`` // see [#7](https://github.com/switchonproject/cids-custom-switchon-server/issues/7) for an explanation
+**Starting:**
 
-URL: ``http://tl-ap001.xtr.deltares.nl/demo_csw``
+``service switchon_csw_v2 start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
 
-Starting: ``service switchon_csw_v2 start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
+**Stopping:**
 
-Stopping: ``service switchon_csw_v2 stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
+``service switchon_csw_v2 stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
