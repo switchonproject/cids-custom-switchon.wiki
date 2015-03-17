@@ -38,7 +38,7 @@ cids Server instances on **switchon.cismet.de**
 
 **Building:**
 
-``cd /home/demo/switchonRestDistribution/gen_legacy``
+``cd /home/demo/switchonRestDistribution/gen_rest``
 
 ``./update``
 
