@@ -1,6 +1,6 @@
 # SIP HTML5 Client DEVELOPMENT Snapshot
 
-SIP HTML5 Client DEVELOPMENT Snapshot on switchon.cismet.de
+SIP HTML5 Client DEVELOPMENT Snapshot on **switchon.cismet.de**
 
 ## cids Servers
 cids Server instances on **switchon.cismet.de**
@@ -59,12 +59,12 @@ cids Server instances on **switchon.cismet.de**
 ``./consoleHeadless_gen.sh stop``
 
 ### SIP HTML5 Client
-Development Snapshot of the SIP HTML5 Client.
+**Development Snapshot** of the SIP HTML5 Client on **switchon.cismet.de**.
 - Automated Build: https://ci.cismet.de/job/sip-html5/
 - URL: ```http://switchon.cismet.de/sip-snapshot/```
 
-# SIP HTML5 Client ALPHA Preview
-The preview version of the new SIP Client on www.water-switch-on.eu.
+# SIP HTML5 Client BETA
+The preview version of the new SIP Client on **www.water-switch-on.eu**.
 
 ## cids Servers
 See https://github.com/switchonproject/cids-custom-switchon/wiki/SIP-Releases#cids-servers
