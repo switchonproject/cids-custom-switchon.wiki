@@ -75,6 +75,26 @@ See https://github.com/switchonproject/cids-custom-switchon/wiki/SIP-Releases#ci
 - Path: ```/var/www/html/sip-webclient/sip-alpha```
 - URL: ```http://tl-ap001.xtr.deltares.nl/sip-webclient/sip-alpha```
 
+### cids-server-rest -legacy (base for SIP HTML5 Client, bases on SIP Expert Server)
+- Path: ``/data/html5Dist/server/switchon_rest``
+- Endpoint: ``http://tl-ap001.xtr.deltares.nl/switchon_server_rest/``
+
+**Building:**
+
+``cd /data/html5Dist/gen_rest``
+
+``./update``
+
+**Starting:**
+
+``service switchon_service_rest start`` -- requires pw of switchon_service user
+
+``# the stdout is redirected to switchon_server_rest.out``
+
+**Stopping:** 
+
+``service switchon_service_rest stop`` -- requires pw of switchon_service user
+
 
 # SIP Expert GUI & API
 Current SIP Expert GUI Release on www.water-switch-on.eu.
