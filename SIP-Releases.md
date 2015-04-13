@@ -125,25 +125,9 @@ Current SIP Expert GUI Release on www.water-switch-on.eu.
 
 **Building:** 
 
-???
+``cd /data/gitwork/currentDist/gen``
 
-### cids-server-rest-legacy
-
-- Path: ???
-- cids Service: ``http://tl-ap001.xtr.deltares.nl/switchon_server_v3/binary``
-- Endpoint: ``http://switchon.cismet.de/legacy-rest1``
-
-**Starting:**
-
-???
-
-**Stopping:** 
-
-???
-
-**Building:** 
-
-???
+``./update``
 
 ## cids Navigator
 
@@ -154,7 +138,15 @@ starter.jnlp```
 
 **Building:** 
 
-???
+``cd /data/gitwork/currentDist/gen``
+
+``./update``
+
+**NOTE**: If there is a certificate issue, e.g. invalid signature, etc. execute also
+
+``./signAll.sh``
+
+in order to make sure the proper signature is in every jar. Please also note that the sign scripts require the executing user to have the keystore available at ``~/cismet_keystore`` and a file containing the password available at ``~/keystore_pw``. This is a security related setting as the files should be well protected in order to not allow others to see the cismet internal password.
 
 # pyCSW Prototype
 
