@@ -5,7 +5,7 @@ SIP HTML5 Client DEVELOPMENT Snapshot on **switchon.cismet.de**
 ## cids Servers
 cids Server instances on **switchon.cismet.de**
 
-### cids-custom-switchon
+### cids-custom-switchon-server
 - Path: ``/home/demo/switchonRestDistribution/server/switchon``
 - Database: ``jdbc:postgresql://localhost:5434/switchon_dev`` 
 - Endpoint: ``http://localhost:9987/callserver/binary``
