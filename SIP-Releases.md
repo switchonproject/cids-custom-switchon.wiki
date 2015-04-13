@@ -33,7 +33,7 @@ cids Server instances on **switchon.cismet.de**
 ``./consoleHeadless_gen.sh stop``
 
 ### cids-server-rest -legacy
-- Path: ``/data/gitwork/cids-custom-switchon/src/switchonDist/server/switchon``
+- Path: ``/home/demo/switchonRestDistribution/server/switchon_rest``
 - cids Service: ``http://localhost:9987/callserver/binary``
 - Endpoint: ``http://switchon.cismet.de/legacy-rest1/``
 
