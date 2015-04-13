@@ -72,8 +72,15 @@ See https://github.com/switchonproject/cids-custom-switchon/wiki/SIP-Releases#ci
 
 ### SIP HTML5 Client
 
+#### ALPHA Release
+
 - Path: ```/var/www/html/sip-webclient/sip-alpha```
 - URL: ```http://tl-ap001.xtr.deltares.nl/sip-webclient/sip-alpha```
+
+#### BETA Release
+
+- Path: ```/var/www/html/sip-webclient/sip-beta```
+- URL: ```http://tl-ap001.xtr.deltares.nl/sip-webclient/sip-beta```
 
 ### cids-server-rest -legacy (base for SIP HTML5 Client, bases on SIP Expert Server)
 - Path: ``/data/html5Dist/server/switchon_rest``
