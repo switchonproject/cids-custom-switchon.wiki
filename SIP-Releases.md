@@ -109,15 +109,41 @@ Current SIP Expert GUI Release on www.water-switch-on.eu.
 
 ## cids Server
 
+### cids-custom-switchon-server
+
 - Path: ```/data/gitwork/currentDist/src/switchonDist/server/switchon```
 - Database: ``jdbc:postgresql://tl-pg016.xtr.deltares.nl:5432/switchon``
 - Endpoint: ``http://tl-ap001.xtr.deltares.nl/switchon_server_v3/binary``
+
+**Starting:**
 
 ``service switchon_server start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
 
 **Stopping:** 
 
 ``service switchon_server stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
+
+**Building:** 
+
+???
+
+### cids-server-rest-legacy
+
+- Path: ???
+- cids Service: ``http://tl-ap001.xtr.deltares.nl/switchon_server_v3/binary``
+- Endpoint: ``http://switchon.cismet.de/legacy-rest1``
+
+**Starting:**
+
+???
+
+**Stopping:** 
+
+???
+
+**Building:** 
+
+???
 
 ## cids Navigator
 
@@ -126,7 +152,9 @@ Current SIP Expert GUI Release on www.water-switch-on.eu.
 starter.jnlp```
 - Service: ```http://tl-ap001.xtr.deltares.nl/switchon_server_v3/binary```
 
+**Building:** 
 
+???
 
 # pyCSW Prototype
 
