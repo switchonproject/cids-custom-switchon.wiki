@@ -131,10 +131,12 @@ Current SIP Expert GUI Release on www.water-switch-on.eu.
 
 ## cids Navigator
 
+*Temporarily changed the cids server the SIP Expert GUI on is connecting to to an instance on switchon.cismet.de. This allows us to insert new meta-data into the ``switchon_dev`` Meta-DB on switchon.cismet.de first before applying the changes to the published Meta-Data Master Repository on water-switch-on.eu. In consequence, changes made to the Meta-Data Repository made with the Export GUI are not visible on ALPHA and BETA releases of the SIP HTML5 Client on water-switch-on.eu. Instead the DEV client can be used to review the ```http://switchon.cismet.de/sip-snapshot/```*
+
 - Path: ```/data/gitwork/currentDist/src/switchonDist/client/switchon```
 - URL: ```http://tl-ap001.xtr.deltares.nl/current/client/switchon/cids-custom-switchon-1.0-SNAPSHOT-
 starter.jnlp```
-- Service: ```http://tl-ap001.xtr.deltares.nl/switchon_server_v3/binary```
+- Service: ```http://switchon.cismet.de/switchon_server/binary```
 
 **Building:** 
 
