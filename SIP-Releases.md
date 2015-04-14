@@ -117,11 +117,11 @@ Current SIP Expert GUI Release on www.water-switch-on.eu.
 
 **Starting:**
 
-``service switchon_server start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
+``service switchon_server_v3 start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
 
 **Stopping:** 
 
-``service switchon_server stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
+``service switchon_server_v3 stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
 
 **Building:** 
 
