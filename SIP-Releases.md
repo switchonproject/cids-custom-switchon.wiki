@@ -95,13 +95,13 @@ See https://github.com/switchonproject/cids-custom-switchon/wiki/SIP-Releases#ci
 
 **Starting:**
 
-``service switchon_service_rest start`` -- requires pw of switchon_service user
+``service switchon_server_rest start`` -- requires pw of switchon_service user
 
 ``# the stdout is redirected to switchon_server_rest.out``
 
 **Stopping:** 
 
-``service switchon_service_rest stop`` -- requires pw of switchon_service user
+``service switchon_server_rest stop`` -- requires pw of switchon_service user
 
 
 # SIP Expert GUI & API
@@ -117,11 +117,11 @@ Current SIP Expert GUI Release on www.water-switch-on.eu.
 
 **Starting:**
 
-``service switchon_server_v3 start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
+``service switchon_server_expert start`` (needs auth for user ``switchon_service`` if not done as ``root``, starts automatically on runlevel 3, 4 and 5)
 
 **Stopping:** 
 
-``service switchon_server_v3 stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
+``service switchon_server_expert stop`` (needs auth for user ``switchon_service`` if not done as ``root``)
 
 **Building:** 
 
