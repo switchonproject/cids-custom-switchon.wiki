@@ -18,3 +18,8 @@ inner join contact n2 on n2.organisation=n1.organisation
 where n1.id <> n2.id
 ORDER BY n1.organisation
 ```
+### Import CUAHSI Tabluar Ontology
+
+Import the CUAHSI Tabluar Ontology into new CUAHSI keyword list and skip duplicate keywords:
+
+See https://github.com/switchonproject/cids-custom-switchon-server/blob/dev/src/model/scripts/import_import_cuashi_ontology.sql
