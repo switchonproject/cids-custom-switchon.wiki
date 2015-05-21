@@ -23,3 +23,14 @@ ORDER BY n1.organisation
 Import the CUAHSI Tabluar Ontology into new CUAHSI keyword list and skip duplicate keywords:
 
 See https://github.com/switchonproject/cids-custom-switchon-server/blob/dev/src/model/scripts/import_import_cuashi_ontology.sql
+
+### List all keywords
+
+Get a list of all keywords in the Meta-Data Repository
+
+```SQL
+select name from tag 
+where taggroup in 
+(select id from taggroup where name ilike '%keyword%') 
+group by tag.name order by tag.name
+```
