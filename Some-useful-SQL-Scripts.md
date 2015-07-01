@@ -1,3 +1,16 @@
+### Find used tags of a specific tag group
+```SQL
+SELECT DISTINCT tag.name
+FROM tag
+INNER JOIN jt_resource_tag ON jt_resource_tag.tagid = tag.id
+WHERE taggroup IN
+    (SELECT id
+     FROM taggroup
+     WHERE name ILIKE '%cuahsi%')
+ORDER BY tag.name
+```
+
+
 ### Find duplicate tags of a specific tag group
 ```SQL
 SELECT tag.name,
