@@ -1,3 +1,14 @@
+### Fill t_resource_geom
+
+```SQL
+INSERT INTO public.jt_resource_geom(resource, geom)
+SELECT resource.id,
+       geom.id
+FROM resource,
+     geom
+WHERE resource.spatialcoverage = geom.id
+```
+
 ### Find used tags of a specific tag group
 ```SQL
 SELECT DISTINCT tag.name
