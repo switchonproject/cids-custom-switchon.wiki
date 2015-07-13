@@ -1,3 +1,17 @@
+### Insert imported geometries
+Insert geometries 
+[imported from a .shp file](https://github.com/switchonproject/cids-custom-switchon/wiki/Some-useful-Scripts#import-geometries-from-shape-file) from a temporary import table into the common `geom` table and create an entry in the `jt_resource_geom` table to allow for geo search for the respective resource (resource with id `4711` in the example below).
+
+```SQL
+WITH insert_geom AS
+  (INSERT INTO public.geom(geo_field) SELECT geom
+   FROM import_tables.geosearch_import RETURNING id)
+INSERT INTO public.jt_resource_geom(resource, geom)
+SELECT 4711,
+       id
+FROM insert_geom;
+```
+
 ### Find MultiPoint Resources
 
 ```SQL
