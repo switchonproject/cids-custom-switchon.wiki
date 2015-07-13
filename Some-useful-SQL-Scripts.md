@@ -1,3 +1,15 @@
+### Find MultiPoint Resources
+
+```SQL
+SELECT name, description,
+  (SELECT ST_GeometryType(geo_field)) AS mp
+FROM resource
+JOIN geom ON resource.spatialcoverage = geom.id
+WHERE
+    (SELECT ST_GeometryType(geo_field) = 'ST_MultiPoint')
+ORDER BY resource.name;
+```
+
 ### Fill t_resource_geom
 
 ```SQL
