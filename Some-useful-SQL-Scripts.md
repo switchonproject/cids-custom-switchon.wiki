@@ -1,3 +1,13 @@
+### Find unrelated geometries
+Find geometries, that are not directly connected to resources (but that could be used in `jt_resource_geom` for geo search).
+```SQL
+SELECT count(geom.id)
+FROM geom
+WHERE geom.id NOT IN
+    (SELECT spatialcoverage
+     FROM resource)
+```
+
 ### Insert imported geometries
 Insert geometries 
 [imported from a .shp file](https://github.com/switchonproject/cids-custom-switchon/wiki/Some-useful-Scripts#import-geometries-from-shape-file) from a temporary import table into the common `geom` table and create an entry in the `jt_resource_geom` table to allow for geo search for the respective resource (resource with id `4711` in the example below).
