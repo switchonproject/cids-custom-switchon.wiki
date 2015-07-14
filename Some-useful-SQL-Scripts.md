@@ -42,6 +42,17 @@ SELECT 4711,
 FROM insert_geom;
 ```
 
+### Fill t_resource_geom with MultiPolygon resources
+```SQL
+INSERT INTO public.jt_resource_geom(resource, geom)
+SELECT DISTINCT resource.id AS resource,
+                geom.id AS geom
+FROM resource
+JOIN geom ON resource.spatialcoverage = geom.id
+WHERE
+    (SELECT ST_GeometryType(geo_field) = 'ST_MultiPolygon');
+```
+
 ### Find MultiPoint Resources
 
 ```SQL
