@@ -8,6 +8,16 @@ WHERE r.id IS NOT NUL
 ```
 
 ### Find resources by bbox with search geometry
+Spatial search using the `geom_search` table
+```SQL
+SELECT  count  (distinct resource.id) FROM resource
+INNER JOIN geom_search ON resource.id = geom_search.resource
+AND geom_search.geo_field && st_GeomFromEWKT('SRID=4326;POLYGON ((-9.194288369255645 54.72093488558994, -9.194288369255645 35.72093488558994, 13.805711630744355 35.72093488558994, 13.805711630744355 54.72093488558994, -9.194288369255645 54.72093488558994))') 
+AND st_intersects(st_GeomFromEWKT('SRID=4326;POLYGON ((-9.194288369255645 54.72093488558994, -9.194288369255645 35.72093488558994, 13.805711630744355 35.72093488558994, 13.805711630744355 54.72093488558994, -9.194288369255645 54.72093488558994))'), geom_search.geo_field) 
+WHERE resource.id IS NOT NULL
+```
+
+### Find resources by bbox with search geometry (deprecated)
 Spatial search using the `jt_resource_geom` table
 ```SQL
 SELECT  count  (distinct r.id) FROM resource r 
@@ -30,6 +40,16 @@ WHERE geom.id NOT IN
 
 ### Insert imported geometries
 Insert geometries 
+[imported from a .shp file](https://github.com/switchonproject/cids-custom-switchon/wiki/Some-useful-Scripts#import-geometries-from-shape-file) from a temporary import table into the common `geom_search` table.
+```SQL
+INSERT INTO public.geom_search(resource, geo_field)
+SELECT 4711,
+       geom
+FROM import_tables.geosearch_import;
+```
+
+### Insert imported geometries (deprecated)
+Insert geometries 
 [imported from a .shp file](https://github.com/switchonproject/cids-custom-switchon/wiki/Some-useful-Scripts#import-geometries-from-shape-file) from a temporary import table into the common `geom` table and create an entry in the `jt_resource_geom` table to allow for geo search for the respective resource (resource with id `4711` in the example below).
 
 ```SQL
@@ -42,15 +62,21 @@ SELECT 4711,
 FROM insert_geom;
 ```
 
-### Fill t_resource_geom with MultiPolygon resources
+### Fill geom_searc with MultiPolygon resources
 ```SQL
-INSERT INTO public.jt_resource_geom(resource, geom)
-SELECT DISTINCT resource.id AS resource,
-                geom.id AS geom
+INSERT INTO public.geom_search(resource, geo_field)
+SELECT DISTINCT resource.id,
+                geo_field
 FROM resource
 JOIN geom ON resource.spatialcoverage = geom.id
 WHERE
-    (SELECT ST_GeometryType(geo_field) = 'ST_MultiPolygon');
+    (SELECT ST_GeometryType(geo_field) IN ('ST_MultiPoint',
+                                           'ST_MultiPolygon',
+                                           'ST_Point'))
+  OR (
+        (SELECT ST_GeometryType(geo_field) = 'ST_Polygon')
+      AND
+        (SELECT ST_Area(geo_field) < 100));
 ```
 
 ### Find MultiPoint Resources
