@@ -16,26 +16,14 @@ AND geom_search.geo_field && st_GeomFromEWKT('SRID=4326;POLYGON ((-9.19428836925
 AND st_intersects(st_GeomFromEWKT('SRID=4326;POLYGON ((-9.194288369255645 54.72093488558994, -9.194288369255645 35.72093488558994, 13.805711630744355 35.72093488558994, 13.805711630744355 54.72093488558994, -9.194288369255645 54.72093488558994))'), geom_search.geo_field) 
 WHERE resource.id IS NOT NULL
 ```
-
-### Find resources by bbox with search geometry (deprecated)
-Spatial search using the `jt_resource_geom` table
-```SQL
-SELECT  count  (distinct r.id) FROM resource r 
-INNER JOIN jt_resource_geom gr ON r.id = gr.resource 
-INNER JOIN geom g ON gr.geom = g.id
-AND g.geo_field && st_GeomFromEWKT('SRID=4326;POLYGON ((-9.194288369255645 54.72093488558994, -9.194288369255645 35.72093488558994, 13.805711630744355 35.72093488558994, 13.805711630744355 54.72093488558994, -9.194288369255645 54.72093488558994))') 
-AND st_intersects(st_GeomFromEWKT('SRID=4326;POLYGON ((-9.194288369255645 54.72093488558994, -9.194288369255645 35.72093488558994, 13.805711630744355 35.72093488558994, 13.805711630744355 54.72093488558994, -9.194288369255645 54.72093488558994))'), geo_field) 
-WHERE r.id IS NOT NULL
-```
-
 ### Find unrelated geometries
-Find geometries, that are not directly connected to resources (but that could be used in `jt_resource_geom` for geo search).
+Find geometries, that are not directly connected to resources.
 ```SQL
 SELECT count(geom.id)
 FROM geom
 WHERE geom.id NOT IN
     (SELECT spatialcoverage
-     FROM resource)
+     FROM resource WHERE spatialcoverage IS NOT NULL);
 ```
 
 ### Insert imported geometries
@@ -48,21 +36,7 @@ SELECT 4711,
 FROM import_tables.geosearch_import;
 ```
 
-### Insert imported geometries (deprecated)
-Insert geometries 
-[imported from a .shp file](https://github.com/switchonproject/cids-custom-switchon/wiki/Some-useful-Scripts#import-geometries-from-shape-file) from a temporary import table into the common `geom` table and create an entry in the `jt_resource_geom` table to allow for geo search for the respective resource (resource with id `4711` in the example below).
-
-```SQL
-WITH insert_geom AS
-  (INSERT INTO public.geom(geo_field) SELECT geom
-   FROM import_tables.geosearch_import RETURNING id)
-INSERT INTO public.jt_resource_geom(resource, geom)
-SELECT 4711,
-       id
-FROM insert_geom;
-```
-
-### Fill geom_searc with MultiPolygon resources
+### Fill geom_search with valid resources geometries
 ```SQL
 INSERT INTO public.geom_search(resource, geo_field)
 SELECT DISTINCT resource.id,
@@ -89,17 +63,6 @@ JOIN geom ON resource.spatialcoverage = geom.id
 WHERE
     (SELECT ST_GeometryType(geo_field) = 'ST_MultiPoint')
 ORDER BY resource.name;
-```
-
-### Fill t_resource_geom
-
-```SQL
-INSERT INTO public.jt_resource_geom(resource, geom)
-SELECT resource.id,
-       geom.id
-FROM resource,
-     geom
-WHERE resource.spatialcoverage = geom.id
 ```
 
 ### Find used tags of a specific tag group
