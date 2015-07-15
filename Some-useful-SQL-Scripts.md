@@ -32,7 +32,7 @@ Insert geometries
 ```SQL
 INSERT INTO public.geom_search(resource, geo_field)
 SELECT 4711,
-       geom
+       ST_MakeValid(geom)
 FROM import_tables.geosearch_import;
 ```
 
