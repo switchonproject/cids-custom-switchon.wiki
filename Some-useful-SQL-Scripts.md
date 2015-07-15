@@ -15,8 +15,8 @@ INNER JOIN geom_search ON resource.id = geom_search.resource
 AND geom_search.geo_field && st_GeomFromEWKT('SRID=4326;POLYGON ((-9.194288369255645 54.72093488558994, -9.194288369255645 35.72093488558994, 13.805711630744355 35.72093488558994, 13.805711630744355 54.72093488558994, -9.194288369255645 54.72093488558994))') 
 AND st_intersects(st_GeomFromEWKT('SRID=4326;POLYGON ((-9.194288369255645 54.72093488558994, -9.194288369255645 35.72093488558994, 13.805711630744355 35.72093488558994, 13.805711630744355 54.72093488558994, -9.194288369255645 54.72093488558994))'), geom_search.geo_field) 
 WHERE resource.id IS NOT NULL
-```
-### Find unrelated geometries
+
+### Find unrelated geometries in the geom table
 Find geometries, that are not directly connected to resources.
 ```SQL
 SELECT count(geom.id)
@@ -28,19 +28,21 @@ WHERE geom.id NOT IN
 
 ### Insert imported geometries
 Insert geometries 
-[imported from a .shp file](https://github.com/switchonproject/cids-custom-switchon/wiki/Some-useful-Scripts#import-geometries-from-shape-file) from a temporary import table into the common `geom_search` table.
+[imported from a .shp file](https://github.com/switchonproject/cids-custom-switchon/wiki/Some-useful-Scripts#import-geometries-from-shape-file) from a temporary import table into the common `geom_search` table and simplyfy them with `ST_Envelope`
 ```SQL
 INSERT INTO public.geom_search(resource, geo_field)
 SELECT 4711,
-       ST_MakeValid(geom)
+       ST_Envelope(geom)
 FROM import_tables.geosearch_import;
 ```
 
 ### Fill geom_search with valid resources geometries
+Find Multipoint / Multipolygons and small bboxes and add them to the geometry search table.
 ```SQL
-INSERT INTO public.geom_search(resource, geo_field)
+INSERT INTO public.geom_search(resource, geo_field, geom)
 SELECT DISTINCT resource.id,
-                geo_field
+                geom.geo_field,
+                geom.id
 FROM resource
 JOIN geom ON resource.spatialcoverage = geom.id
 WHERE
