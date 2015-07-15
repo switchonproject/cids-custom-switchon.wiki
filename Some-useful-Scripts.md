@@ -2,7 +2,8 @@
 Import geometries from a .shp file with ogr2ogr into a temporary table. 
 
 ```Batchfile
-ogr2ogr.exe -progress --config PG_USE_COPY YES -f PostgreSQL PG:"host=switchon.cismet.de port=5434 
-dbname=switchon_dev password=password user=postgres" -lco DIM=2 E:/Download/EcrLak_sqlite/ECRINS_vs2_Lakes.shp 
-ECRINS_vs2_Lakes -sql "select PK_UID from ECRINS_vs2_Lakes" -overwrite -lco OVERWRITE=YES -t_srs "EPSG:4326" -a_srs "EPSG:4326" -lco SCHEMA=import_tables -lco GEOMETRY_NAME=geom -lco FID=id -nln geosearch_import -gt 100 -nlt PROMOTE_TO_MULTI
+ogr2ogr.exe -progress --config PG_USE_COPY YES -f PostgreSQL PG:"host=127.0.0.1 port=55433 db
+name=switchon password=$password user=switchon" -lco DIM=2 F:\work\GeodataImport\EcrFEC_sqlite\EcrFEC_sqlite.shp EcrFEC
+_sqlite -sql "select PK_UID from EcrFEC_sqlite" -overwrite -lco OVERWRITE=YES -t_srs "EPSG:4326" -a_srs "EPSG:4326" -lco
+ SCHEMA=import_tables -lco GEOMETRY_NAME=geom -lco FID=id -nln geosearch_import -gt 100 -nlt PROMOTE_TO_MULTI
  ```
