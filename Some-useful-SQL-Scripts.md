@@ -28,7 +28,7 @@ WHERE geom.id NOT IN
 
 ### Insert imported geometries
 Insert geometries 
-[imported from a .shp file](https://github.com/switchonproject/cids-custom-switchon/wiki/Some-useful-Scripts#import-geometries-from-shape-file) from a temporary import table into the common `geom_search` table and simplyfy them with `ST_Envelope`. Replace *'4711'* with the respective resource id.
+[imported from a .shp file](https://github.com/switchonproject/cids-custom-switchon/wiki/Some-useful-Scripts#import-geometries-from-shape-file) from a temporary import table into the common `geom_search` table and simplify them with `ST_Envelope`. Replace *'4711'* with the respective resource id.
 ```SQL
 INSERT INTO public.geom_search(resource, geo_field)
 SELECT 4711,
