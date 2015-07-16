@@ -1,3 +1,7 @@
+### Copy CSW View to static data table
+
+[csw_copy_data_table_from_view_for_pycsw.sql](https://github.com/switchonproject/cids-custom-switchon-server/blob/dev/src/model/scripts/csw_copy_data_table_from_view_for_pycsw.sql)
+
 ### Find resources by bbox without search geometry
 ```SQL
 SELECT count(distinct r.id) FROM resource r 
