@@ -97,6 +97,35 @@ GROUP BY
 HAVING ( COUNT(tag.name) > 1 )
 ORDER BY tag.name;
 ```
+### Rename Tags
+```SQL
+UPDATE jt_resource_tag
+SET tagid =
+  (SELECT id
+   FROM tag
+   WHERE taggroup IN
+       (SELECT id
+        FROM taggroup
+        WHERE name ILIKE '%cuahsi%')
+     AND tag.name = 'Land cover' LIMIT 1)
+WHERE tagid =
+    (SELECT id
+     FROM tag
+     WHERE taggroup IN
+         (SELECT id
+          FROM taggroup
+          WHERE name ILIKE '%cuahsi%')
+       AND tag.name = 'Land surface classification' LIMIT 1);
+
+DELETE
+FROM tag
+WHERE taggroup =
+    (SELECT id
+     FROM taggroup
+     WHERE name ILIKE '%cuahsi%')
+  AND tag.name = 'Land surface';
+```
+
 
 ### Find duplicate organisations
 ```SQL
