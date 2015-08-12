@@ -126,6 +126,19 @@ WHERE taggroup =
   AND tag.name = 'Land surface';
 ```
 
+### Add Keywords to Resources
+
+```SQL
+--INSERT INTO jt_resource_tag (resource_reference, tagid)
+SELECT resource.id,
+       tag.id
+FROM resource,
+     tag
+WHERE resource.name ILIKE 'AMSRE_36V_AM_FT_%'
+  AND tag.name ILIKE 'Temperature, soil'
+  AND tag.taggroup = 169;
+```
+
 
 ### Find duplicate organisations
 ```SQL
