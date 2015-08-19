@@ -1,3 +1,20 @@
+### Create new Representation
+Create a new representation and associate it with a resource.
+
+```SQL
+WITH rep as 
+(INSERT INTO "public".representation 
+("type", spatialresolution, "name", description, applicationprofile, tags, 
+"function", contentlocation, temporalresolution, protocol, content, 
+spatialscale, contenttype, uuid, uploadmessage, uploadstatus) 
+VALUES (213, NULL, 'corine:clc00_c111 Tileserver', 
+'CLC:clc00_c211 Tileserver', 1359, 11950, 72, 
+'http://tl-243.xtr.deltares.nl/tileserver/corine:clc00_c111/{z}/{x}/{y}.png', 
+NULL, 205, NULL, NULL, 59, 'corine:clc00_c111', NULL, NULL) 
+RETURNING id) INSERT INTO "public".jt_resource_representation (representationid, resource_reference) 
+SELECT id, 11867 from rep;
+```
+
 ### Copy CSW View to static data table
 
 [csw_copy_data_table_from_view_for_pycsw.sql](https://github.com/switchonproject/cids-custom-switchon-server/blob/dev/src/model/scripts/csw_copy_data_table_from_view_for_pycsw.sql)
