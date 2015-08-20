@@ -59,8 +59,10 @@ FROM import_tables.geosearch_import;
 ```
 
 ### Fill geom_search with valid resources geometries
-Find Multipoint / Multipolygons and small bboxes and add them to the geometry search table.
+Find Multipoint / Multipolygons and small bboxes and add them to the geometry search table. Simplify geometries to speed up geo-search.
 ```SQL
+TRUNCATE "public".geom_search;
+
 INSERT INTO public.geom_search(resource, geo_field, geom)
 SELECT DISTINCT resource.id,
                 geom.geo_field,
@@ -75,6 +77,11 @@ WHERE
         (SELECT ST_GeometryType(geo_field) = 'ST_Polygon')
       AND
         (SELECT ST_Area(geo_field) < 100));
+
+
+UPDATE geom_search
+SET geo_field = ST_Simplify(geo_field,0.1)
+WHERE ST_GeometryType(geo_field) = 'ST_MultiPolygon';
 ```
 
 ### Find MultiPoint Resources
