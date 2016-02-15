@@ -48,6 +48,16 @@ WHERE geom.id NOT IN
      FROM resource WHERE spatialcoverage IS NOT NULL);
 ```
 
+### Find unrelated geometries in the geom_search table
+Find search geometries, that are not directly connected to resources.
+```SQL
+SELECT count(geom_search.id)
+FROM geom_search
+WHERE resource NOT IN (
+  SELECT id
+  FROM resource);
+```
+
 ### Insert imported geometries
 Insert geometries 
 [imported from a .shp file](https://github.com/switchonproject/cids-custom-switchon/wiki/Some-useful-Scripts#import-geometries-from-shape-file) from a temporary import table into the common `geom_search` table and simplify them with `ST_Envelope`. Replace *'4711'* with the respective resource id.
