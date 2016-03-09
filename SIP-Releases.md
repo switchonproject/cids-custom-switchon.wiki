@@ -1,7 +1,3 @@
-# Overview
-
-
-
 # SIP HTML5 Client DEVELOPMENT Snapshot
 
 SIP HTML5 Client DEVELOPMENT Snapshot on **switchon.cismet.de**
