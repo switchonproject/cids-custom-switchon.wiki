@@ -1,6 +1,6 @@
 ## Official Releases 
 
-Official Releases published on www.water-switch-on.eu and in public deliverabled
+Official Releases published on www.water-switch-on.eu and in public deliverables
 
 ### Clients
 - SIP HTML5 Webclient (BYOD): 
