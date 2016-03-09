@@ -1,3 +1,7 @@
+# Overview
+
+
+
 # SIP HTML5 Client DEVELOPMENT Snapshot
 
 SIP HTML5 Client DEVELOPMENT Snapshot on **switchon.cismet.de**
@@ -69,23 +73,17 @@ The preview version of the new SIP Client on **www.water-switch-on.eu**.
 
 ## cids Servers
 See https://github.com/switchonproject/cids-custom-switchon/wiki/SIP-Releases#cids-servers
-**Note:** Server have to be deployed on www.water-switch-on.eu. See https://github.com/switchonproject/cids-custom-switchon-server/issues/34
 
 ### SIP HTML5 Client
 
-#### ALPHA Release
+#### Official SWITCH-ON Releases
+- Server: tl-ap001.xtr.deltares.nl
+- Path: ```/var/www/html/sip-webclient/byod```
+- URL: ```http://tl-ap001.xtr.deltares.nl/sip-webclient/byod```
+- URL: ```http://www.water-switch-on.eu/sip-webclient/byod/```
 
-- Path: ```/var/www/html/sip-webclient/sip-alpha```
-- URL: ```http://tl-ap001.xtr.deltares.nl/sip-webclient/sip-alpha```
-
-#### BETA Release
-
-- Path: ```/var/www/html/sip-webclient/sip-beta```
-- URL: ```http://tl-ap001.xtr.deltares.nl/sip-webclient/sip-beta```
-
-### cids-server-rest -legacy (base for SIP HTML5 Client, bases on SIP Expert Server)
-- Path: ``/data/html5Dist/server/switchon_rest``
-- Endpoint: ``http://tl-ap001.xtr.deltares.nl/switchon_server_rest/``
+### cids-server-rest-legacy (base for SIP HTML5 Client, bases on SIP Expert Server)
+- Endpoint: ``http://tl-243.xtr.deltares.nl/switchon_server_rest``
 
 **Building:**
 
@@ -112,7 +110,7 @@ Current SIP Expert GUI Release on www.water-switch-on.eu.
 ### cids-custom-switchon-server
 
 - Path: ```/data/gitwork/currentDist/src/switchonDist/server/switchon```
-- Database: ``jdbc:postgresql://tl-pg016.xtr.deltares.nl:5432/switchon``
+- Database: ``jdbc:postgresql://tl-pg016.xtr.deltares.nl:5432/switchon_dev``
 - Endpoint: ``http://tl-ap001.xtr.deltares.nl/switchon_server_v3/binary``
 
 **Starting:**
