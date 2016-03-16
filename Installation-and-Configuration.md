@@ -96,15 +96,5 @@ Changes to the configfile can be made while the pyCSW is still running, and one 
 
 pyCSW runs on port 8000. For starting pyCSW, please refer to pyCSW Demo System: (https://github.com/switchonproject/cids-custom-switchon/wiki/SIP-Workshop-Demo-System#pycsw-demo-system)
 
-### SIP
-## Server Configuration
-**TODO:** (Pascal)
-* How to change the database 
-* How to change the RMI port when multiple instances have to be deployed
-
-## Client Configuration
-**TODO:** (Pascal)
-* configure server
-
 
 
