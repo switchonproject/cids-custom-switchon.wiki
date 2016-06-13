@@ -235,3 +235,16 @@ FROM geom_search
 WHERE ST_GeometryType(geo_field) = 'ST_GeometryCollection'
 ORDER BY resource DESC LIMIT 10
 ```
+
+
+### geosearch_import entries
+
+Show the last 10 entries in the geosearch_import table including the WKT geometries
+
+```SQL
+SELECT ogc_fid,
+       fid,
+       ST_AsText(geom)
+FROM import_tables.geosearch_import
+ORDER BY ogc_fid LIMIT 10;
+```
