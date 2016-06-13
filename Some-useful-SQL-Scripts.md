@@ -207,3 +207,31 @@ where taggroup in
 (select id from taggroup where name ilike '%keyword%') 
 group by tag.name order by tag.name
 ```
+
+
+### geom_search entries
+
+Show the last 10 entries in the geom search table including the type of the geometry
+
+```SQL
+SELECT id,
+       resource,
+       geom,
+       ST_GeometryType(geo_field)
+FROM geom_search
+ORDER BY resource DESC LIMIT 10
+```
+
+### conflicting geom_search entries
+
+Show the last 10 conflicting **GeometryCollection** entries in the geom search table that cannot be used with spatial search
+
+```SQL
+SELECT id,
+       resource,
+       geom,
+       ST_AsText(geo_field)
+FROM geom_search
+WHERE ST_GeometryType(geo_field) = 'ST_GeometryCollection'
+ORDER BY resource DESC LIMIT 10
+```
