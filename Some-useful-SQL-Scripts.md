@@ -248,3 +248,22 @@ SELECT ogc_fid,
 FROM import_tables.geosearch_import
 ORDER BY ogc_fid LIMIT 10;
 ```
+
+
+### geom_search duplicates
+
+Find **real** duplicate entries in the geom_search table
+
+```SQL
+SELECT id,
+       resource,
+       geom,
+       ST_ASTEXT(geo_field)
+FROM geom_search
+WHERE resource IN
+    (SELECT DISTINCT resource
+     FROM geom_search
+     GROUP BY resource HAVING COUNT(resource) = 2)
+ORDER BY resource;
+```
+
