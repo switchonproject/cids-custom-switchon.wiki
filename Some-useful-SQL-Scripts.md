@@ -128,6 +128,17 @@ WHERE taggroup IN
 ORDER BY tag.name
 ```
 
+### Find used topic categories
+```SQL
+SELECT DISTINCT tag.name
+FROM tag
+INNER JOIN resource ON resource.topiccategory = tag.id
+WHERE taggroup IN
+    (SELECT id
+     FROM taggroup
+     WHERE name ILIKE 'topic category')
+ORDER BY tag.name
+```
 
 ### Find duplicate tags of a specific tag group
 ```SQL
