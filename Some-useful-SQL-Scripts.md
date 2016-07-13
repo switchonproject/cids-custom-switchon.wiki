@@ -267,3 +267,18 @@ WHERE resource IN
 ORDER BY resource;
 ```
 
+### geom_search to geom
+
+Update the spatial coverage of a specific resource with the minimum bounding box of their geometries from the geom_search table.
+
+```SQL
+WITH geom_coverage AS
+  (INSERT INTO "public".geom (geo_field) SELECT ST_Envelope(ST_ConvexHull(ST_Collect(geo_field))) AS geo_field
+   FROM public.geom_search
+   WHERE resource = 8710 RETURNING id)
+UPDATE "public".resource
+SET spatialcoverage =
+  (SELECT id
+   FROM geom_coverage)
+WHERE id = 8710
+```
