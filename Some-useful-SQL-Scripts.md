@@ -68,6 +68,23 @@ WHERE geom_search.resource NOT IN
      FROM resource);
 ```
 
+### Remove orphaned geom references from the geom_search table
+Remove geom references from search geometries table, that are no longer associated to the respective resource
+```SQL
+UPDATE geom_search
+SET "geom" = NULL
+WHERE id IN
+    ( SELECT id
+     FROM geom_search
+     WHERE geom IN
+         (SELECT id
+          FROM geom
+          WHERE geom.id NOT IN
+              (SELECT spatialcoverage
+               FROM resource
+               WHERE spatialcoverage IS NOT NULL)));
+```
+
 ### Insert imported geometries
 Insert geometries 
 [imported from a .shp file](https://github.com/switchonproject/cids-custom-switchon/wiki/Some-useful-Scripts#import-geometries-from-shape-file) from a temporary import table into the common `geom_search` table and simplify them with `ST_Envelope`. Replace *'4711'* with the respective resource id.
