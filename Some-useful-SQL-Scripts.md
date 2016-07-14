@@ -1,3 +1,8 @@
+## Scripts for Data Import and Management
+
+https://github.com/switchonproject/cids-custom-switchon-server/tree/dev/src/model/scripts
+
+## General SQL Scripts for Maintenance and Inspection
 ### Create new Representation
 Create a new representation and associate it with a resource.
 
