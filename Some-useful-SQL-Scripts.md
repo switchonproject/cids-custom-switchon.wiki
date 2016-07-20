@@ -269,6 +269,18 @@ WHERE ST_GeometryType(geo_field) = 'ST_GeometryCollection'
 ORDER BY resource DESC LIMIT 10
 ```
 
+### Sanitize conflicting geom_search entries
+
+Sanitize conflicting **GeometryCollection** entries in the geom search table by extracting only polygons
+
+```SQL
+UPDATE geom_search
+SET geo_field = ST_CollectionExtract(geo_field, 3)
+WHERE id IN
+    (SELECT id
+     FROM geom_search
+     WHERE ST_GeometryType(geo_field) = 'ST_GeometryCollection')
+```
 
 ### geosearch_import entries
 
