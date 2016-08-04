@@ -3,6 +3,27 @@
 https://github.com/switchonproject/cids-custom-switchon-server/tree/dev/src/model/scripts
 
 ## General SQL Scripts for Maintenance and Inspection
+
+### Get Tag id by name
+Get the id of a tag by tagname and taggroup name
+
+```SQL
+    SELECT
+        DISTINCT tag.id      
+    FROM
+        tag      
+    WHERE
+        tag.name ILIKE 'NTSG - AE_Land3'           
+        AND tag.taggroup IN(
+            SELECT
+                id                   
+            FROM
+                taggroup                   
+            WHERE
+                name ILIKE 'collection'         
+        ) limit 1
+```
+
 ### Find Collections
 Find Collections (tags) with more than 5 resources
 
