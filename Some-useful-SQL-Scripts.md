@@ -3,6 +3,49 @@
 https://github.com/switchonproject/cids-custom-switchon-server/tree/dev/src/model/scripts
 
 ## General SQL Scripts for Maintenance and Inspection
+### Find Collections
+Find Collections (tags) with more than 5 resources
+
+```SQL
+    SELECT
+        tag.name                              
+    FROM
+        tag                           
+    LEFT JOIN
+        taggroup              
+            ON tag.taggroup = taggroup.id                                  
+    LEFT JOIN
+        resource              
+            ON resource.collection = tag.id,
+        cs_class                                      
+    WHERE
+        cs_class.name = 'tag'                                              
+        AND  taggroup.name = 'collection'                                              
+        AND         resource."type" = (
+            SELECT
+                tag.id                                                                  
+            FROM
+                tag                                                                               
+            LEFT JOIN
+                taggroup                      
+                    ON tag.taggroup = taggroup.id                                                                              
+            WHERE
+                taggroup.name = 'resource type'                                                                                      
+                AND                   tag.name = 'external data'                                             
+        )                              
+    GROUP BY
+        tag.name,
+        tag.id,
+        cs_class.id                               
+    HAVING
+        (
+            COUNT(resource.id) > 5
+        )                              
+    ORDER BY
+        tag.name ASC;
+```
+
+
 ### Create new Representation
 Create a new representation and associate it with a resource.
 
