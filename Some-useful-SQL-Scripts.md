@@ -4,6 +4,23 @@ https://github.com/switchonproject/cids-custom-switchon-server/tree/dev/src/mode
 
 ## General SQL Scripts for Maintenance and Inspection
 
+### Get Resource by collection
+Get the id and name of resources that belong to a specific collection
+
+```SQL
+SELECT resource.id, resource.name
+    FROM 
+	resource
+    WHERE collection = (SELECT DISTINCT tag.id      
+            FROM tag      
+            WHERE tag.name ILIKE 'NTSG - AE_Land3'           
+                AND tag.taggroup IN 
+                (SELECT id FROM taggroup WHERE name ILIKE 'collection' ) limit 1)
+  GROUP BY
+	resource.id, resource.name
+	ORDER BY resource.id ASC
+```
+
 ### Get Tag id by name
 Get the id of a tag by tagname and taggroup name
 
