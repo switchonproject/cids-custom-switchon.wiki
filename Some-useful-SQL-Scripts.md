@@ -413,7 +413,7 @@ WHERE id = 8710
 
 Delete duplicate WMS/TMS representations
 
-```
+```SQL
     DELETE 
     FROM
         representation 
@@ -441,4 +441,32 @@ Delete duplicate WMS/TMS representations
             having
                 count(resource_reference ) > 1
         )
+```
+
+### clean jt_resource_representation 
+
+Clean jt_resource_representation by removing all references to no-existent resources and representations
+
+```SQL
+DELETE 
+FROM
+    "public".jt_resource_representation 
+WHERE
+    resource_reference NOT IN (
+        select
+            id 
+        from
+            resource) 
+```
+
+```SQL
+DELETE
+FROM
+    "public".jt_resource_representation 
+WHERE
+    representationid NOT IN (
+        select
+            id 
+        from
+            representation) 
 ```
