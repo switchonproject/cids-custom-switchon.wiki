@@ -408,3 +408,37 @@ SET spatialcoverage =
    FROM geom_coverage)
 WHERE id = 8710
 ```
+
+### duplicate WMS/TMS representations
+
+Delete duplicate WMS/TMS representations
+
+```
+    DELETE 
+    FROM
+        representation 
+    where
+        id IN(
+            SELECT
+                min(representation.id)     
+            FROM
+                representation                                                       
+            JOIN
+                jt_resource_representation                                                                                                                                              
+                    ON jt_resource_representation.representationid = representation.id               -- 
+                    AND jt_resource_representation.resource_reference = 8559                  
+            WHERE
+                representation.type = 213                                                                                              
+                AND representation.function = 72                                                                                      
+                AND representation.protocol IN (
+                    186, 205                                                                                    
+                )                                                                                     
+                AND representation.contenttype IN (
+                    51,59                                                                                             
+                )            
+            group by
+                resource_reference   
+            having
+                count(resource_reference ) > 1
+        )
+```
