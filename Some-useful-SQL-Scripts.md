@@ -470,3 +470,35 @@ WHERE
         from
             representation) 
 ```
+
+
+
+### Find SWITCH-ON Resources
+
+Find all resources uploaded to switch-on or zenodo servers (deltares.nl)
+
+```SQL
+
+    select
+        resource.id,
+        resource.name,
+        'http://www.water-switch-on.eu/sip-webclient/byod/#/resource/' || resource.id as byod_link,
+        string_agg(representation.contentlocation,
+        ';') as dataset_urls     
+    from
+        resource      
+    join
+        jt_resource_representation              
+            on resource.id = jt_resource_representation.resource_reference      
+    join
+        representation              
+            on representation.id = jt_resource_representation.representationid 
+            and representation.type = 212     
+    where
+        representation.contentlocation ilike '%deltares.nl%' or representation.contentlocation ilike '%zenodo%'
+    group by
+        resource.id,
+        resource.name     
+    order by
+        resource.id asc         
+```
