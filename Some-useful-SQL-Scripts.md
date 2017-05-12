@@ -508,29 +508,31 @@ Find all resources uploaded to switch-on or zenodo servers (deltares.nl)
 Assign all resources uploaded to switch-on or zenodo servers (deltares.nl) to category 'SWITCH-ON Open Data' (149)
 
 ```SQL
-update
-        resource           
+
+    update
+        resource                
     set
-        collection = 149                   
+        collection = 149,
+        type = 1544
     where
         id in(
             select
-                distinct resource.id                               
+                distinct resource.id                                            
             from
-                resource                                     
+                resource                                                  
             join
-                jt_resource_representation                                                                     
-                    on resource.id = jt_resource_representation.resource_reference                                     
+                jt_resource_representation                                                                                          
+                    on resource.id = jt_resource_representation.resource_reference                                                  
             join
-                representation                                                                     
-                    on representation.id = jt_resource_representation.representationid                                                        
-                    and representation.type = 212                                    
+                representation                                                                                          
+                    on representation.id = jt_resource_representation.representationid                                                                             
+                    and representation.type = 212                                                 
             where
-                representation.contentlocation ilike '%deltares.nl%'                                   
-                or representation.contentlocation ilike '%zenodo%'                               
+                representation.contentlocation ilike '%deltares.nl%'                                                    
+                or representation.contentlocation ilike '%zenodo%'                                            
             group by
-                resource.id                                 
+                resource.id                                              
             order by
-                resource.id asc                  
+                resource.id asc                           
         )
 ```
