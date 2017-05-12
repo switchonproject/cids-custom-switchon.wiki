@@ -512,7 +512,7 @@ Assign all resources uploaded to switch-on or zenodo servers (deltares.nl) to ca
     update
         resource                
     set
-        collection = 149,
+        collection = 1453,
         type = 1544
     where
         id in(
