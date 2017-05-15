@@ -477,30 +477,46 @@ WHERE
 
 Find all resources uploaded to switch-on or zenodo servers (deltares.nl)
 
-```SQL
-
+```
     select
         resource.id,
         resource.name,
+        contact.name as contact,
+        contact.email,
+        contact.organisation,
+        tag.name as accessconditions,
         'http://www.water-switch-on.eu/sip-webclient/byod/#/resource/' || resource.id as byod_link,
         string_agg(representation.contentlocation,
-        ';') as dataset_urls     
+        ';') as dataset_urls                                        
     from
-        resource      
+        resource                                         
     join
-        jt_resource_representation              
-            on resource.id = jt_resource_representation.resource_reference      
+        jt_resource_representation                                                                                                         
+            on resource.id = jt_resource_representation.resource_reference                                 
     join
-        representation              
-            on representation.id = jt_resource_representation.representationid 
-            and representation.type = 212     
+        representation                                                                                                         
+            on representation.id = jt_resource_representation.representationid                                                                                            
+            and representation.type = 212                           
+            and function = 71                                     
+    left join
+        contact                                                                                       
+            on contact.id = resource.contact                                                                     
+            and contact.name != 'SWITCH-ON (Meta-Data Provider)'            
+    join
+        tag              
+            on tag.id = resource.accessconditions          
     where
-        representation.contentlocation ilike '%deltares.nl%' or representation.contentlocation ilike '%zenodo%'
+        representation.contentlocation ilike '%deltares.nl%'                                                       
+        or representation.contentlocation ilike '%zenodo%'                                   
     group by
         resource.id,
-        resource.name     
+        resource.name,
+        contact.name,
+        contact.email,
+        contact.organisation,
+        tag.id          
     order by
-        resource.id asc         
+        resource.id asc
 ```
 
 ### Categorise SWITCH-ON Resources
