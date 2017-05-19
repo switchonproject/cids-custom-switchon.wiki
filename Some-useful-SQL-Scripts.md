@@ -475,46 +475,56 @@ WHERE
 
 ### Find SWITCH-ON Resources
 
-Find all resources uploaded to switch-on or zenodo servers (deltares.nl)
+Find all resources uploaded to switch-on or zenodo servers (deltares.nl) inlcuding the DOI, if available
 
-```
+```SQL
+    
     select
         resource.id,
         resource.name,
+        string_agg(metadata.uuid,
+        ';') as DOI,
         contact.name as contact,
         contact.email,
         contact.organisation,
         tag.name as accessconditions,
         'http://www.water-switch-on.eu/sip-webclient/byod/#/resource/' || resource.id as byod_link,
         string_agg(representation.contentlocation,
-        ';') as dataset_urls                                        
+        ';') as dataset_urls     
     from
-        resource                                         
+        resource                    
     join
-        jt_resource_representation                                                                                                         
-            on resource.id = jt_resource_representation.resource_reference                                 
+        jt_resource_representation                                                                                                                      
+            on resource.id = jt_resource_representation.resource_reference                                      
     join
-        representation                                                                                                         
-            on representation.id = jt_resource_representation.representationid                                                                                            
-            and representation.type = 212                           
-            and function = 71                                     
+        representation                                                                                                                      
+            on representation.id = jt_resource_representation.representationid                                                                                                         
+            and representation.type = 212                                        
+            and function = 71                                          
     left join
-        contact                                                                                       
-            on contact.id = resource.contact                                                                     
-            and contact.name != 'SWITCH-ON (Meta-Data Provider)'            
+        contact                                                                                                    
+            on contact.id = resource.contact                                                                                  
+            and contact.name != 'SWITCH-ON (Meta-Data Provider)'     
+    left join
+        jt_metadata_resource             
+            on resource.id = jt_metadata_resource.resource_reference     
+    left join
+        metadata                                                                                           
+            on metadata.id = jt_metadata_resource.metadataid                                                                            
+            and metadata."type" = 1542     
     join
-        tag              
-            on tag.id = resource.accessconditions          
+        tag                           
+            on tag.id = resource.accessconditions               
     where
-        representation.contentlocation ilike '%deltares.nl%'                                                       
-        or representation.contentlocation ilike '%zenodo%'                                   
+        representation.contentlocation ilike '%deltares.nl%'                                                                
+        or representation.contentlocation ilike '%zenodo%'        
     group by
         resource.id,
         resource.name,
         contact.name,
         contact.email,
         contact.organisation,
-        tag.id          
+        tag.id               
     order by
         resource.id asc
 ```
