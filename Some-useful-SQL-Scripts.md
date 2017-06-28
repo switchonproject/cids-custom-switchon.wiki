@@ -562,3 +562,15 @@ Assign all resources uploaded to switch-on or zenodo servers (deltares.nl) to ca
                 resource.id asc                           
         )
 ```
+### Generate sitemap.txt
+
+Generate clean resource URLs for sitemap.txt
+
+```SQL
+    select
+        'http://www.water-switch-on.eu/sip-webclient/byod/resource/' || resource.id as url       
+    from
+        resource 
+    order by
+        id asc
+```
