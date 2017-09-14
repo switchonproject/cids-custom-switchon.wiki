@@ -574,3 +574,28 @@ Generate clean resource URLs for sitemap.txt
     order by
         id asc
 ```
+
+### Get ODR-Tool resources
+
+Get a list of resources added with help of the ODR Tool
+
+```SQL
+    select
+        distinct resource.id as resource_id,
+        resource.name as resource_name,
+        metadata.creationdate as registration_data,
+        'http://www.water-switch-on.eu/sip-webclient/byod/resource/' || resource.id as byod_link,
+        'http://data.water-switch-on.eu/switchon_server_rest/SWITCHON.RESOURCE/' || resource.id as metadata_link                      
+    from
+        resource                                        
+    join
+        jt_metadata_resource                                                           
+            on resource.id = jt_metadata_resource.resource_reference                          
+    join
+        metadata                                                                                                                                               
+            on metadata.id = jt_metadata_resource.metadataid                                             
+            and metadata."type" = 177                                            
+            and metadata."name" = 'OpenData Registration Meta-Data'               
+    order by
+        metadata.creationdate desc
+```
