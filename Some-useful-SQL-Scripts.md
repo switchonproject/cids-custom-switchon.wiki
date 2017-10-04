@@ -599,3 +599,14 @@ Get a list of resources added with help of the ODR Tool
     order by
         metadata.creationdate desc
 ```
+
+### Count search geometries
+
+Count all search geometries
+
+```SQL
+    select
+        sum(ST_NumGeometries (geom_search.geo_field)) 
+    from
+        geom_search
+```
